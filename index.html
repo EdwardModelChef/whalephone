@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WhalePhone: the world’s first autopilot for your iPhone</title>
-<meta name="description" content="The only personal agent in the world that uses your apps, on your phone, for yourself only. Watch the demo and read the deck.">
+<meta name="description" content="The only personal agent in the world that uses your apps, on your phone, for yourself only.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e1b2a">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Whaletech">
 <meta property="og:title" content="WhalePhone: the world’s first autopilot for your iPhone">
-<meta property="og:description" content="The only personal agent in the world that uses your apps, on your phone, for yourself only. Watch the demo and read the deck.">
+<meta property="og:description" content="The only personal agent in the world that uses your apps, on your phone, for yourself only.">
 <meta property="og:url" content="https://edwardmodelchef.github.io/whalephone/">
-<meta property="og:image" content="https://edwardmodelchef.github.io/whalephone/slides/slide-01.jpg">
+<meta property="og:image" content="https://edwardmodelchef.github.io/whalephone/assets/cover.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,420 +37,521 @@
 }
 
 
+
+/* Layout concept: the deck's own slide compositions, rebuilt as flat colour bands of real content.
+   Left-aligned headlines, one composition per band, footage and figures doing the talking. */
 :root {
-  --ink: #0e1b2a;
+  --ink: #0e1b2a;          /* the deck's navy */
+  --ink-tile: #16273b;
+  --ink-line: #27384c;
   --ink-deep: #09131f;
-  --sky: #7cc0f5;
+  --paper: #f4f7f9;        /* the deck's light ground */
+  --white: #ffffff;
+  --tile: #e7ecf2;
+  --line: #d3dbe5;
   --blue: #2563d9;
-  --blue-hover: #3272e8;
-  --paper: #f3f7f9;
+  --sky: #7cc0f5;
+  --pale: #dfeaff;         /* small text on the blue band */
   --text: #0e1b2a;
   --muted: #52647b;
   --on-dark: #f5f9fd;
   --on-dark-muted: #a8bbd1;
-  --line-dark: rgba(255, 255, 255, .12);
-  --line-light: #d5dee8;
   --display: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --gutter: clamp(20px, 5vw, 48px);
-  --maxw: 1180px;
-  --header-h: 64px;
+  --body: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --gutter: clamp(20px, 5vw, 56px);
+  --maxw: 1200px;
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 12px); }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body {
-  margin: 0; background: var(--ink); color: var(--text);
-  font: 400 1.0625rem/1.55 var(--body);
-  -webkit-font-smoothing: antialiased; overflow-x: clip;
-}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--ink); color: var(--text); font: 400 1.0625rem/1.5 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img, video { max-width: 100%; }
-h1, h2, h3, p, ul, ol, figure { margin: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, table { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
-html.lock, html.lock body { overflow: hidden; }
-
-.wrap {
-  max-width: var(--maxw); margin-inline: auto;
-  padding-left: max(var(--gutter), env(safe-area-inset-left));
-  padding-right: max(var(--gutter), env(safe-area-inset-right));
-}
-.skip { position: absolute; left: -9999px; top: 8px; z-index: 200; background: #fff; color: var(--ink); padding: 10px 14px; border-radius: 8px; }
-.skip:focus { left: 8px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 8px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.eyebrow { font: 600 .8125rem/1.3 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
-.on-dark .eyebrow { color: var(--sky); }
-.section-title { font: 700 clamp(1.75rem, 4.2vw, 2.875rem)/1.1 var(--display); letter-spacing: -.022em; text-wrap: balance; }
+.wrap { max-width: var(--maxw); margin-inline: auto; padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
+.band { padding-block: clamp(64px, 9vw, 128px); }
+.paper { background: var(--paper); }
+.white { background: var(--white); }
+.dark { background: var(--ink); color: var(--on-dark); }
 
-/* Buttons */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 50px; padding: 0 24px; border-radius: 999px; border: 1px solid transparent;
-  font: 600 1rem/1 var(--display); text-decoration: none; cursor: pointer; white-space: nowrap;
-  transition: background-color .15s ease, border-color .15s ease;
-}
-.btn svg { width: 18px; height: 18px; flex: none; }
-.btn-primary { background: var(--blue); color: #fff; }
-.btn-primary:hover { background: var(--blue-hover); }
-.btn-ghost { background: transparent; color: var(--on-dark); border-color: rgba(255, 255, 255, .3); }
-.btn-ghost:hover { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .5); }
-.btn-small { min-height: 44px; padding: 0 18px; font-size: .9375rem; }
+.title { max-width: 21em; font: 700 clamp(1.875rem, 4.6vw, 3.375rem)/1.08 var(--display); letter-spacing: -.026em; text-wrap: balance; }
+.title em { display: block; font-style: normal; color: var(--blue); }
+.dark .title em { color: var(--sky); }
+.label { font: 700 .8125rem/1.3 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+.dark .label { color: var(--sky); }
 
-/* Header */
-.top {
-  position: sticky; top: 0; z-index: 50; color: var(--on-dark);
-  background: rgba(14, 27, 42, .84); border-bottom: 1px solid var(--line-dark);
-  -webkit-backdrop-filter: saturate(140%) blur(14px); backdrop-filter: saturate(140%) blur(14px);
-}
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--header-h); }
+/* Hero */
+.hero { background: var(--ink); color: var(--on-dark); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--sky); font: 600 .875rem/1 var(--display); letter-spacing: .22em; }
-.brand img { width: 38px; height: 38px; display: block; }
-.top nav { display: flex; align-items: center; gap: 6px; }
-.top nav a.link { padding: 10px 14px; border-radius: 999px; text-decoration: none; color: var(--on-dark-muted); font: 500 .9375rem/1 var(--display); }
-.top nav a.link:hover { color: #fff; background: rgba(255, 255, 255, .08); }
-.top nav .btn { margin-left: 8px; }
-@media (max-width: 720px) { .top nav a.link { display: none; } .top nav .btn { margin-left: 0; } }
+.brand img { width: 40px; height: 40px; display: block; }
+.top-mail { font: 500 .9375rem/1 var(--display); color: var(--on-dark-muted); text-decoration: none; padding: 10px 0; }
+.top-mail:hover { color: #fff; }
 
-/* Hero: copy on top, the demo video large underneath */
-.hero {
-  position: relative; overflow: hidden; color: var(--on-dark);
-  background:
-    radial-gradient(980px 760px at 50% 74%, rgba(37, 99, 217, .5), transparent 66%),
-    var(--ink);
+.hero-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(18px, 2.4vw, 28px); padding-top: clamp(20px, 4vw, 52px); }
+@media (min-width: 1040px) {
+  .hero-head { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(40px, 5vw, 72px); align-items: end; }
+  .hero .hero-head h1 { font-size: min(5rem, 6.5vw); }
 }
-.hero::before, .hero::after {
-  content: ""; position: absolute; left: 50%; pointer-events: none;
-  border: 1px solid rgba(255, 255, 255, .05); border-radius: 300px; transform: translateX(-50%);
-}
-.hero::before { width: min(1500px, 150vw); height: 1100px; bottom: -260px; }
-.hero::after { width: min(1120px, 118vw); height: 900px; bottom: -160px; }
-.hero .wrap { position: relative; z-index: 1; padding-top: clamp(36px, 5vw, 60px); padding-bottom: clamp(48px, 7vw, 96px); }
-.hero-copy { text-align: center; }
-.hero h1 { font: 700 clamp(2.25rem, 6.2vw, 4.5rem)/1.04 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+.hero h1 { font: 700 clamp(2.125rem, 6.2vw + .6rem, 5rem)/1.02 var(--display); letter-spacing: -.035em; }
 .hero h1 em { display: block; font-style: normal; color: var(--sky); }
-.hero .lede { margin: 18px auto 0; max-width: 33em; font-size: clamp(1.0625rem, 1.7vw, 1.375rem); line-height: 1.45; color: var(--on-dark-muted); text-wrap: balance; }
-.cta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
-.hero .cta { margin-top: 22px; justify-content: center; }
-
+.lede { font-size: clamp(1.125rem, 1.7vw, 1.375rem); line-height: 1.42; color: var(--on-dark-muted); text-wrap: pretty; }
 .chip {
-  margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; padding: 9px 10px 9px 18px;
-  border: 1px solid rgba(124, 192, 245, .4); border-radius: 999px; font-size: .9375rem; line-height: 1.2;
+  margin-top: 22px; max-width: 100%; display: inline-flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px;
+  border: 1px solid rgba(124, 192, 245, .45); border-radius: 999px; font-size: .9375rem; line-height: 1.2;
   color: var(--on-dark); text-decoration: none; transition: background-color .15s ease, border-color .15s ease;
 }
 .chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--sky); flex: none; }
-.chip b { font-weight: 650; }
-.chip .go { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: rgba(124, 192, 245, .16); color: var(--sky); font: 600 .875rem/1 var(--display); }
-.chip .go svg { width: 14px; height: 14px; }
-a.chip:hover { border-color: var(--sky); background: rgba(124, 192, 245, .1); }
 .chip > span:first-child { white-space: nowrap; }
+.chip b { font-weight: 650; }
+.chip .go { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; background: var(--sky); color: var(--ink); font: 700 .875rem/1 var(--display); }
+.chip .go svg { width: 14px; height: 14px; }
+.chip:hover { border-color: var(--sky); background: rgba(124, 192, 245, .12); }
+
+.demo { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 56px); align-items: center; margin-top: clamp(32px, 5vw, 60px); padding-bottom: clamp(56px, 8vw, 112px); }
+.demo-frame { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: clamp(18px, 2.6vw, 30px); background: #0a1420; }
+.demo-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.demo-sound {
+  position: absolute; left: 16px; bottom: 16px; display: none; align-items: center; gap: 9px; padding: 11px 16px 11px 13px;
+  border: 0; border-radius: 999px; background: rgba(9, 19, 31, .82); color: #fff; cursor: pointer; font: 600 .9375rem/1 var(--display);
+}
+.demo-sound svg { width: 20px; height: 20px; }
+.demo-sound:hover { background: var(--blue); }
+.js .demo-frame:not(.is-watching) .demo-sound { display: inline-flex; }
+
+.said-label { display: inline-flex; align-items: center; gap: 8px; }
+.said-label svg { width: 18px; height: 18px; }
+.said { margin-top: 12px; padding: 16px 20px; border-radius: 20px 20px 20px 6px; background: #fff; color: var(--ink); font: 600 clamp(1rem, 1.5vw, 1.125rem)/1.42 var(--display); }
+.chapters { margin-top: 16px; display: grid; gap: 10px; }
+.chapter {
+  display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; padding: 8px 16px 8px 8px;
+  border: 0; border-radius: 18px; background: var(--ink-tile); text-align: left; cursor: pointer; transition: background-color .15s ease;
+}
+.chapter:hover { background: #1e3552; }
+.chapter img { display: block; width: 84px; height: 84px; border-radius: 12px; object-fit: cover; }
+.chapter b { display: block; font: 700 1.25rem/1.2 var(--display); }
+.chapter .at { display: block; margin-top: 3px; color: var(--on-dark-muted); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.chapter .go { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(124, 192, 245, .16); color: var(--sky); }
+.chapter .go svg { width: 16px; height: 16px; margin-left: 2px; }
+.said-foot { margin-top: 16px; color: var(--on-dark-muted); }
+
+@media (max-width: 900px) {
+  .demo { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .chapter { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 6px 6px 10px; border-radius: 16px; }
+  .chapter img { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+  .chapter b { font-size: 1.0625rem; padding-inline: 4px; }
+  .chapter .at { padding-inline: 4px; font-size: .875rem; }
+  .chapter .go { display: none; }
+}
 @media (max-width: 420px) {
-  .chip { gap: 8px; padding: 8px 8px 8px 14px; font-size: .875rem; }
-  .chip .go { padding: 7px 10px; font-size: .8125rem; }
+  .top-mail { display: none; }
+  .chip { font-size: .875rem; padding-left: 14px; }
 }
-a.chip:hover .go { background: var(--sky); color: var(--ink); }
 
-/* As large as the screen allows: full column width on phones, the clip's native 720px on desktop,
-   and never taller than the space under the sticky header. */
-.demo { margin: clamp(32px, 4.4vw, 48px) auto 0; width: min(100%, 720px, max(320px, calc(100vh - var(--header-h) - 64px))); }
-@supports (height: 100svh) { .demo { width: min(100%, 720px, max(320px, calc(100svh - var(--header-h) - 64px))); } }
-.demo-frame {
-  position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: clamp(20px, 3vw, 32px); background: #0a1420;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 40px 90px -20px rgba(0, 0, 0, .7);
-}
-.demo-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0a1420; }
-.demo-play { display: none; }
-.js .demo-play {
-  position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; cursor: pointer;
-  background: linear-gradient(to top, rgba(8, 16, 28, .5), rgba(8, 16, 28, 0) 46%); color: #fff;
-}
-.js .demo-frame.is-started .demo-play { display: none; }
-.demo-play .disc { width: clamp(76px, 12vw, 104px); height: clamp(76px, 12vw, 104px); border-radius: 50%; background: rgba(255, 255, 255, .96); display: grid; place-items: center; box-shadow: 0 12px 34px rgba(0, 0, 0, .35); transition: transform .15s ease; }
-.demo-play:hover .disc { transform: scale(1.06); }
-.demo-play .disc svg { width: 36%; height: 36%; margin-left: 6%; fill: var(--blue); }
-.demo-play .tag { position: absolute; left: 18px; bottom: 18px; padding: 9px 15px; border-radius: 999px; background: rgba(9, 19, 31, .78); font: 600 .875rem/1 var(--display); letter-spacing: .01em; }
-.demo figcaption { margin-top: 18px; text-align: center; font-size: 1rem; line-height: 1.45; color: var(--on-dark-muted); text-wrap: balance; }
-
-@media (max-width: 560px) { .hero .cta .btn { flex: 1 1 100%; } }
-
-/* Light sections share one editorial language: hairlines, big numerals, no boxes */
-.light { background: var(--paper); }
-.proof { padding-top: clamp(56px, 8vw, 104px); padding-bottom: clamp(36px, 5vw, 64px); }
-.proof .section-title { max-width: 20em; }
-.proof .section-title em { font-style: normal; color: var(--blue); }
-.stats { margin-top: clamp(30px, 4vw, 52px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3.4vw, 48px); }
-.stats li { border-top: 2px solid var(--ink); padding-top: 18px; }
-.stats .num { display: block; margin-top: 14px; font: 700 clamp(3rem, 6.6vw, 4.75rem)/1 var(--display); letter-spacing: -.04em; color: var(--ink); }
-.stats p { margin-top: 14px; max-width: 21em; color: var(--muted); line-height: 1.45; text-wrap: pretty; }
+/* Fast, capable, cheap */
+.trio { margin-top: clamp(36px, 5vw, 68px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); }
+.trio .num { font: 700 clamp(3.75rem, 9vw, 7rem)/.92 var(--display); letter-spacing: -.05em; color: var(--blue); }
+.trio .label { margin-top: 18px; color: var(--ink); }
+.trio p { margin-top: 6px; max-width: 19em; color: var(--muted); text-wrap: pretty; }
 @media (max-width: 760px) {
-  .stats { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 2px solid var(--ink); }
-  .stats li { display: grid; grid-template-columns: 7.25rem minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 18px 0; border-top: 0; border-bottom: 1px solid var(--line-light); }
-  .stats .eyebrow { grid-column: 1 / -1; }
-  .stats .num { margin-top: 6px; font-size: 2.625rem; }
-  .stats p { margin-top: 6px; }
+  .trio { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .trio li { display: grid; grid-template-columns: 9.25rem minmax(0, 1fr); column-gap: 14px; align-items: center; }
+  .trio .num { grid-row: span 2; font-size: 3.5rem; }
+  .trio .label { margin-top: 0; align-self: end; }
+  .trio p { margin-top: 4px; align-self: start; }
 }
 
-.partners { padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(60px, 8vw, 112px); }
-.partners .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 96px); align-items: start; }
-.partners-head { position: sticky; top: calc(var(--header-h) + 36px); }
-.partners-head .section-title { margin-top: 12px; }
-.partner-list { counter-reset: partner; border-top: 2px solid var(--ink); }
-.partner-list li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); align-items: baseline; padding: clamp(18px, 2.2vw, 26px) 0; border-bottom: 1px solid var(--line-light); }
-.partner-list li::before { counter-increment: partner; content: counter(partner, decimal-leading-zero); font: 600 .875rem/1 var(--display); letter-spacing: .08em; color: var(--blue); }
-.partner-list h3 { font: 650 clamp(1.1875rem, 2.1vw, 1.5rem)/1.2 var(--display); letter-spacing: -.014em; }
-.partner-list p { margin-top: 6px; color: var(--muted); line-height: 1.45; text-wrap: pretty; }
+/* Comparison */
+.matrix-wrap { margin-top: clamp(28px, 4vw, 56px); }
+.matrix { width: 100%; border-collapse: separate; border-spacing: 0; }
+.matrix th, .matrix td { padding: 17px 10px; text-align: center; vertical-align: middle; border-top: 1px solid var(--line); font-weight: 400; }
+.matrix thead th { border-top: 0; vertical-align: bottom; padding-bottom: 16px; font: 650 .9375rem/1.2 var(--display); }
+.matrix thead .what { text-align: left; }
+.matrix tbody tr:first-child > * { border-top-color: #b4c0ce; }
+.matrix .grp { width: 7.5em; text-align: left; font: 700 .8125rem/1.3 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+.matrix .req { text-align: left; font: 600 clamp(1rem, 1.6vw, 1.1875rem)/1.3 var(--display); }
+.matrix .req .g { display: none; }
+.matrix .us { background: var(--blue); color: #fff; border-top-color: rgba(255, 255, 255, .2) !important; width: 8.5em; }
+.matrix thead .us { border-radius: 16px 16px 0 0; padding-top: 20px; font-size: 1.125rem; }
+.matrix tbody:last-child tr:last-child .us { border-radius: 0 0 16px 16px; }
+.matrix .them { width: 6.4em; }
+.yes { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--blue); }
+.us .yes { color: #fff; }
+.yes svg { width: 17px; height: 17px; }
+.no { color: #8493a5; }
+@media (max-width: 760px) {
+  .matrix th, .matrix td { padding: 13px 2px; }
+  .matrix .grp, .matrix thead .gh { display: none; }
+  .matrix .req { padding-right: 8px; font-size: .9375rem; }
+  .matrix .req .g { display: block; margin-bottom: 3px; font: 700 .6875rem/1.3 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+  .matrix thead th { font-size: .8125rem; padding-bottom: 12px; }
+  .matrix thead .col span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+  .matrix thead .us { font-size: .875rem; padding-top: 12px; border-radius: 12px 12px 0 0; }
+  .matrix tbody:last-child tr:last-child .us { border-radius: 0 0 12px 12px; }
+  .matrix .us, .matrix .them { width: 2.3rem; }
+  .yes .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .no { font-size: .8125rem; }
+}
+
+/* Every app becomes one app */
+.oneapp { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin-top: clamp(28px, 4vw, 52px); }
+.bubbles { margin-top: 14px; display: grid; gap: 10px; justify-items: start; }
+.bubble { padding: 13px 20px; border-radius: 16px; background: var(--ink); color: #fff; font: 600 clamp(1.0625rem, 1.9vw, 1.375rem)/1.3 var(--display); }
+.points { margin-top: clamp(22px, 3vw, 34px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; }
+.points b { font-weight: 700; }
+.plain { margin-top: clamp(22px, 3vw, 34px); max-width: 24em; font: 700 clamp(1.1875rem, 2.2vw, 1.5rem)/1.3 var(--display); letter-spacing: -.012em; }
+.cloud { text-align: center; }
+.cloud img { display: block; width: 100%; height: auto; }
+.cloud .lead { font: 500 1.0625rem/1.3 var(--display); margin-bottom: 6px; }
+.cloud .lead b { font-weight: 700; }
+.cloud figcaption { margin-top: 10px; color: var(--muted); }
+@media (max-width: 900px) { .oneapp { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .points { grid-template-columns: minmax(0, 1fr); } }
+
+/* Cost: the one band in full brand blue */
+.cost { background: var(--blue); color: #fff; }
+.cost .title em { display: inline; color: #fff; text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .14em; text-decoration-color: var(--sky); }
+.cost-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin-top: clamp(28px, 4vw, 56px); }
+.chart { padding: clamp(20px, 3.2vw, 40px); border-radius: clamp(18px, 2.4vw, 28px); background: #fff; color: var(--ink); }
+.bar-row { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: end; }
+.bar-row h3 { font: 700 clamp(1.125rem, 2vw, 1.375rem)/1.2 var(--display); }
+.bar-row p { margin-top: 3px; color: var(--muted); font-size: .9375rem; line-height: 1.35; }
+.bar-row .amt { font: 700 clamp(2.25rem, 5.4vw, 3.75rem)/.95 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.bar-row .amt.ours { color: var(--blue); }
+.bar { grid-column: 1 / -1; margin-top: 12px; height: clamp(34px, 4.4vw, 50px); display: flex; overflow: hidden; border-radius: 10px; background: var(--tile); }
+.bar i { display: block; height: 100%; }
+.bar .wp { width: 2.07%; min-width: 9px; background: var(--blue); border-radius: 10px 4px 4px 10px; }
+.bar .api { width: 82.76%; background: var(--ink); }
+.bar .env { flex: 1; margin-left: 3px; background: #8496aa; }
+.legend { grid-column: 1 / -1; margin-top: 9px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; font-size: .9375rem; }
+.legend b { font-weight: 700; }
+.saved .label { color: var(--pale); }
+.saved .big { margin-top: 6px; font: 700 clamp(4.5rem, 11vw, 10rem)/.88 var(--display); letter-spacing: -.055em; }
+.saved .sub { margin-top: 10px; font: 500 clamp(1.5rem, 3.2vw, 2.375rem)/1.1 var(--display); }
+.saved p { margin-top: 18px; max-width: 17em; color: var(--pale); }
+.footnote { margin-top: clamp(24px, 3vw, 40px); max-width: 62em; font-size: .875rem; line-height: 1.5; color: var(--pale); }
+@media (max-width: 900px) { .cost-grid { grid-template-columns: minmax(0, 1fr); } .saved .big { font-size: clamp(5rem, 22vw, 9rem); } }
+
+/* Stack */
+.steps { margin-top: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); }
+.steps li { position: relative; }
+.steps .n { display: block; font: 700 clamp(3.25rem, 6vw, 4.75rem)/1 var(--display); letter-spacing: -.04em; color: var(--sky); }
+.steps li:not(:last-child)::after { content: ""; position: absolute; top: clamp(1.6rem, 3vw, 2.375rem); left: clamp(3.4rem, 6vw, 4.6rem); right: calc(-1 * clamp(20px, 3vw, 44px) + 10px); height: 2px; background: var(--ink-line); }
+.steps h3 { margin-top: 14px; font: 700 clamp(1.25rem, 2vw, 1.5rem)/1.2 var(--display); letter-spacing: -.014em; }
+.steps p { margin-top: 8px; color: var(--on-dark-muted); text-wrap: pretty; }
+.models { margin-top: clamp(32px, 5vw, 60px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.models li { padding: 20px 24px; border-radius: 16px; background: var(--ink-tile); }
+.models b { display: block; font: 700 1.3125rem/1.2 var(--display); }
+.models span { display: block; margin-top: 5px; color: var(--on-dark-muted); }
 @media (max-width: 860px) {
-  .partners .wrap { grid-template-columns: minmax(0, 1fr); }
-  .partners-head { position: static; }
-  .partner-list li { grid-template-columns: 2.75rem minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .steps li { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); column-gap: 10px; }
+  .steps li::after { display: none; }
+  .steps .n { grid-row: span 2; font-size: 3.25rem; }
+  .steps h3 { margin-top: 4px; }
+  .steps p { margin-top: 4px; }
+  .models { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .models li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 16px 20px; }
+  .models span { margin-top: 0; text-align: right; }
 }
 
-/* Deck: the slides are simply part of the page, one under another */
-.deck-section { background: var(--ink-deep); color: var(--on-dark); padding-block: clamp(56px, 8vw, 104px); }
-.deck-head { text-align: center; margin-bottom: clamp(24px, 3.4vw, 40px); }
-.deck-head .section-title { margin-top: 10px; }
-.deck-head p { margin-top: 10px; color: var(--on-dark-muted); }
-.deck-head .cta { margin-top: 20px; justify-content: center; gap: 10px; }
-
-.deck-track { display: grid; gap: clamp(14px, 2.4vw, 28px); }
-.deck-slide {
-  display: block; width: 100%; padding: 0; border: 0; background: #050b14; color: inherit; font: inherit;
-  border-radius: clamp(10px, 1.6vw, 18px); overflow: hidden; cursor: zoom-in;
-  box-shadow: 0 0 0 1px var(--line-dark), 0 28px 70px -30px rgba(0, 0, 0, .8);
-}
-.deck-slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-.deck-slide:focus-visible { outline-offset: 4px; border-radius: clamp(10px, 1.6vw, 18px); }
-.deck-arrow, .deck-bar { display: none; }
-
-/* Full screen: the same slides become a sideways strip that snaps one slide at a time */
-.deck.is-full {
-  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: #03070d;
-  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
-}
-.deck.is-full .deck-stage { position: relative; flex: 1 1 auto; min-height: 0; display: flex; }
-.deck.is-full .deck-track {
-  position: relative; flex: 1 1 auto; display: flex; gap: 0; overflow-x: auto; overflow-y: hidden;
-  scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none;
-}
-.deck.is-full .deck-track::-webkit-scrollbar { display: none; }
-.deck.is-full .deck-slide {
-  flex: 0 0 100%; height: 100%; border-radius: 0; background: transparent; box-shadow: none; cursor: default;
-  scroll-snap-align: center; scroll-snap-stop: always;
-}
-.deck.is-full .deck-slide img { height: 100%; aspect-ratio: auto; object-fit: contain; }
-.deck.is-full .deck-slide:focus-visible { outline: none; }
-
-.deck.is-full .deck-arrow {
-  position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; padding: 0;
-  display: grid; place-items: center; border-radius: 50%; cursor: pointer; color: #fff;
-  border: 1px solid rgba(255, 255, 255, .22); background: rgba(9, 19, 31, .74);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: opacity .15s ease, background-color .15s ease;
-}
-.deck-arrow:hover { background: rgba(37, 99, 217, .92) !important; }
-.deck-arrow svg { width: 22px; height: 22px; }
-.deck-arrow.prev { left: 14px; }
-.deck-arrow.next { right: 14px; }
-.deck-arrow:disabled { opacity: 0 !important; pointer-events: none; }
-@media (hover: none), (max-width: 760px) { .deck.is-full .deck-arrow { display: none; } }
-
-.deck.is-full .deck-bar { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.deck-pager { display: flex; align-items: center; gap: 6px; }
-.deck-step {
-  width: 46px; height: 46px; padding: 0; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
-  color: var(--on-dark); background: rgba(255, 255, 255, .07); border: 1px solid var(--line-dark);
-}
-.deck-step:hover { background: rgba(255, 255, 255, .14); }
-.deck-step:disabled { opacity: .35; cursor: default; }
-.deck-step svg { width: 20px; height: 20px; }
-.deck-count { min-width: 4.2em; text-align: center; font: 600 1rem/1 var(--display); font-variant-numeric: tabular-nums; color: var(--on-dark); }
-
-/* Phones: a 16:9 slide on a tall screen leaves spare room at the sides, so the controls
-   move into a side column and the slide gets the full height. */
-@media (orientation: landscape) and (max-height: 500px), (orientation: portrait) and (max-width: 760px) {
-  .deck.is-full { flex-direction: row; }
-  .deck.is-full .deck-bar { flex: none; flex-direction: column; margin: 0 0 0 8px; }
-  .deck.is-full .deck-pager { flex-direction: column; }
-  .deck.is-full .deck-step { width: 44px; height: 44px; }
-  .deck.is-full .deck-count { min-width: 0; font-size: .875rem; white-space: nowrap; }
-  .deck.is-full .deck-exit { width: 44px; min-height: 44px; padding: 0; }
-  .deck.is-full .deck-exit .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
-/* Phone held upright: turn the whole viewer a quarter turn, the way a full-screen video does,
-   so it also works when the phone's rotation lock is on. The box is laid out landscape
-   (width = screen height), pinned at the top-right corner and swung down into view. */
-@media (orientation: portrait) and (max-width: 760px) {
-  .deck.is-full {
-    inset: auto; top: 0; left: 100vw; width: 100vh; height: 100vw;
-    transform-origin: 0 0; transform: rotate(90deg);
-    padding: 8px max(8px, env(safe-area-inset-bottom)) 8px max(8px, env(safe-area-inset-top));
-  }
-  @supports (height: 100dvh) { .deck.is-full { width: 100dvh; } }
+/* Team */
+.facts { margin-top: clamp(28px, 4vw, 52px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 44px); }
+.facts li { display: flex; align-items: center; gap: 14px; }
+.facts b { font: 700 clamp(3rem, 6.6vw, 4.75rem)/1 var(--display); letter-spacing: -.045em; color: var(--blue); }
+.facts span { max-width: 10.5em; color: var(--muted); line-height: 1.3; }
+.people { margin-top: clamp(28px, 4vw, 52px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.person { padding: clamp(20px, 3vw, 34px); border-radius: clamp(18px, 2.2vw, 24px); background: var(--tile); }
+.person-head { display: flex; align-items: center; gap: 16px; }
+.avatar { flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; font: 700 1.0625rem/1 var(--display); }
+.person h3 { font: 700 clamp(1.375rem, 2.4vw, 1.75rem)/1.15 var(--display); letter-spacing: -.016em; }
+.person .label { margin-top: 4px; }
+.person ul { margin-top: 18px; display: grid; gap: 8px; }
+.person .lead { font-weight: 700; }
+@media (max-width: 760px) {
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .facts b { min-width: 2.1em; font-size: 3rem; }
+  .facts span { max-width: none; }
+  .people { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Contact */
-.contact {
-  color: var(--on-dark); padding-top: clamp(64px, 9vw, 120px); padding-bottom: 28px; text-align: center;
-  background: radial-gradient(760px 520px at 50% 118%, rgba(37, 99, 217, .46), transparent 66%), var(--ink);
+/* Roadmap */
+.road { position: relative; margin-top: clamp(36px, 5vw, 64px); padding-top: 30px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.road::before { content: ""; position: absolute; top: 5px; left: 6px; right: 0; height: 1px; background: var(--ink-line); }
+.stop { position: relative; display: flex; flex-direction: column; min-height: clamp(220px, 24vw, 290px); padding: clamp(18px, 2.2vw, 26px); border-radius: 18px; background: var(--ink-tile); }
+.stop::before { content: ""; position: absolute; top: -30px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 1.500px solid #5d7189; }
+.stop.live { background: var(--blue); }
+.stop.live::before { background: var(--sky); border-color: var(--sky); }
+.stop svg { width: 40px; height: 40px; color: var(--sky); }
+.stop.live svg { color: #fff; }
+.stop .label { margin-top: auto; padding-top: 28px; }
+.stop.live .label { color: #fff; }
+.stop h3 { margin-top: 4px; font: 700 clamp(1.75rem, 3.6vw, 2.625rem)/1.05 var(--display); letter-spacing: -.03em; }
+.stop p { margin-top: 8px; color: var(--on-dark-muted); line-height: 1.4; text-wrap: pretty; }
+.stop.live p { color: var(--pale); }
+.loop { margin-top: clamp(24px, 3vw, 40px); font: 700 clamp(1.125rem, 2.1vw, 1.4375rem)/1.35 var(--display); letter-spacing: -.01em; }
+.loop em { font-style: normal; color: var(--sky); }
+@media (max-width: 860px) {
+  .road { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; gap: 10px; }
+  .road::before, .stop::before { display: none; }
+  .stop { min-height: 0; }
+  .stop .label { padding-top: 22px; }
 }
-.contact h2 { font: 700 clamp(2.25rem, 6.4vw, 4.25rem)/1.05 var(--display); letter-spacing: -.03em; }
-.contact .who { margin-top: 18px; font-size: clamp(1.0625rem, 1.6vw, 1.3125rem); color: var(--on-dark-muted); }
-.contact .cta { margin-top: 28px; justify-content: center; }
-.foot { margin-top: clamp(52px, 7vw, 88px); padding-top: 22px; border-top: 1px solid var(--line-dark); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font-size: .875rem; color: var(--on-dark-muted); padding-bottom: env(safe-area-inset-bottom); }
-.foot a { color: var(--on-dark-muted); }
-@media (max-width: 560px) { .contact .cta .btn { width: 100%; } }
+
+/* Partners and contact */
+.close { background: var(--ink-deep); color: var(--on-dark); }
+.close-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 104px); align-items: start; }
+.contact { margin-top: clamp(32px, 5vw, 72px); }
+.contact .who { font-size: clamp(1.125rem, 1.8vw, 1.3125rem); }
+.contact .mail { display: inline-block; margin-top: 6px; font: 600 clamp(1.375rem, 3vw, 2rem)/1.2 var(--display); letter-spacing: -.016em; color: var(--sky); text-decoration: none; overflow-wrap: anywhere; }
+.contact .mail:hover { text-decoration: underline; text-underline-offset: .16em; }
+.contact .site { display: block; margin-top: 6px; color: var(--on-dark-muted); }
+.getapp { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 14px; background: var(--blue); color: #fff; font: 600 1.0625rem/1 var(--display); text-decoration: none; }
+.getapp:hover { background: #3272e8; }
+.getapp svg { width: 18px; height: 18px; }
+.meet .label { padding-bottom: 16px; border-bottom: 1px solid var(--ink-line); }
+.meet li { padding: clamp(16px, 2vw, 22px) 0; border-bottom: 1px solid var(--ink-line); }
+.meet h3 { font: 700 clamp(1.1875rem, 2.1vw, 1.4375rem)/1.2 var(--display); letter-spacing: -.012em; }
+.meet p { margin-top: 5px; color: var(--on-dark-muted); }
+.foot { margin-top: clamp(56px, 8vw, 104px); padding-bottom: env(safe-area-inset-bottom); font-size: .875rem; color: #7a8da4; }
+@media (max-width: 860px) { .close-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Whaletech, back to top">
-      <img src="assets/icons/favicon-192.png" width="38" height="38" alt="">
-      <span>WHALETECH</span>
-    </a>
-    <nav aria-label="Sections">
-      <a class="link" href="#demo">Demo</a>
-      <a class="link" href="#partners">Partners</a>
-      <a class="link" href="#deck">Deck</a>
-      <a class="btn btn-primary btn-small" href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-  <section class="hero on-dark" id="top">
+<main>
+  <section class="hero" id="top">
     <div class="wrap">
-      <div class="hero-copy">
+      <header class="top">
+        <a class="brand" href="#top" aria-label="Whaletech"><img src="assets/icons/favicon-192.png" width="40" height="40" alt=""><span>WHALETECH</span></a>
+        <a class="top-mail" href="mailto:edward@whaletech.ai">edward@whaletech.ai</a>
+      </header>
+
+      <div class="hero-head">
         <h1>The world’s first <em>autopilot for your iPhone.</em></h1>
-        <p class="lede">The only personal agent in the world that uses your apps, on your phone, for yourself only.</p>
-        <a class="chip" href="https://apps.apple.com/us/app/whalephone/id6832447838" target="_blank" rel="noopener" aria-label="WhalePhone is live on iOS. Download it on the App Store">
-          <span><b>WhalePhone</b> · Live on iOS</span>
-          <span class="go">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><path d="M8 16L16 8M9 8h7v7"/></svg></span>
-        </a>
-        <div class="cta">
-          <a class="btn btn-primary" href="#demo" data-play-demo>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
-            Watch the demo
+        <div>
+          <p class="lede">The only personal agent in the world that uses your apps, on your phone, for yourself only.</p>
+          <a class="chip" href="https://apps.apple.com/us/app/whalephone/id6832447838" target="_blank" rel="noopener" aria-label="WhalePhone is live on iOS. Download it on the App Store">
+            <span><b>WhalePhone</b> · Live on iOS</span>
+            <span class="go">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><path d="M8 16L16 8M9 8h7v7"/></svg></span>
           </a>
-          <a class="btn btn-ghost" href="#deck">View the deck</a>
         </div>
       </div>
 
-      <figure class="demo" id="demo">
+      <div class="demo" id="demo">
         <div class="demo-frame">
-          <video id="demo-video" controls playsinline preload="metadata" poster="assets/demo-poster.jpg" width="720" height="720" aria-label="WhalePhone demo video">
+          <video id="demo-video" controls muted playsinline preload="metadata" poster="assets/demo-poster.jpg" width="720" height="720" aria-label="WhalePhone demo video, 1 minute 44 seconds">
             <source src="assets/whalephone-demo.mp4" type="video/mp4">
-            <a href="assets/whalephone-demo.mp4">Download the demo video (MP4)</a>
           </video>
-          <button class="demo-play" type="button" aria-label="Play the demo video, 1 minute 44 seconds">
-            <span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span>
-            <span class="tag">Demo · 1:44</span>
-          </button>
+          <button class="demo-sound" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg> Play with sound</button>
         </div>
-        <figcaption>One sentence, spoken. Airbnb, Uber and WhatsApp, done in under two minutes.</figcaption>
-      </figure>
+        <div class="demo-side">
+          <p class="label said-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg> One sentence, spoken.</p>
+          <blockquote class="said">“Find me a good accommodation nearby on Airbnb and get the address, request an Uber to that address. Tell Edward in WhatsApp I’m on the way with accommodation details”</blockquote>
+          <ol class="chapters">
+            <li><button class="chapter" type="button" data-seek="18" aria-label="Play from Airbnb, 0:18"><img src="assets/step-airbnb.jpg" width="560" height="560" loading="lazy" decoding="async" alt=""><span><b>Airbnb</b><span class="at">0:18</span></span><span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button></li>
+            <li><button class="chapter" type="button" data-seek="59" aria-label="Play from Uber, 0:59"><img src="assets/step-uber.jpg" width="560" height="560" loading="lazy" decoding="async" alt=""><span><b>Uber</b><span class="at">0:59</span></span><span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button></li>
+            <li><button class="chapter" type="button" data-seek="83" aria-label="Play from WhatsApp, 1:23"><img src="assets/step-whatsapp.jpg" width="560" height="560" loading="lazy" decoding="async" alt=""><span><b>WhatsApp</b><span class="at">1:23</span></span><span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button></li>
+          </ol>
+          <p class="said-foot">Airbnb, Uber and WhatsApp, done in under two minutes.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <div class="light">
-  <section class="proof" aria-labelledby="proof-title">
+  <section class="band paper">
     <div class="wrap">
-      <h2 class="section-title" id="proof-title">Your phone, your apps. <em>Nothing else is this fast, this capable or this cheap.</em></h2>
-      <ul class="stats">
-        <li>
-          <span class="eyebrow">Fast</span>
-          <span class="num">0.5 s</span>
-          <p>per action (p90), 8× faster than OpenAI Terra</p>
-        </li>
-        <li>
-          <span class="eyebrow">Capable</span>
-          <span class="num">91%</span>
-          <p>success on real phones, in every app, by voice alone</p>
-        </li>
-        <li>
-          <span class="eyebrow">Cheap</span>
-          <span class="num">40×</span>
-          <p>cheaper than OpenAI Terra</p>
-        </li>
+      <h2 class="title">Your phone, your apps. <em>Nothing else is this fast, this capable or this cheap.</em></h2>
+      <ul class="trio">
+        <li><div class="num">0.5 s</div><div class="label">Fast</div><p>per action (p90), 8× faster than OpenAI Terra</p></li>
+        <li><div class="num">91%</div><div class="label">Capable</div><p>success on real phones, in every app, by voice alone</p></li>
+        <li><div class="num">40×</div><div class="label">Cheap</div><p>cheaper than OpenAI Terra</p></li>
       </ul>
     </div>
   </section>
 
-  <section class="partners" id="partners" aria-labelledby="partners-title">
+  <section class="band white">
     <div class="wrap">
-      <div class="partners-head">
-        <span class="eyebrow">Partners</span>
-        <h2 class="section-title" id="partners-title">Who we want to meet in the Bay Area.</h2>
+      <h2 class="title">Every other personal agent hits a wall. <em>WhalePhone goes through all of them.</em></h2>
+      <div class="matrix-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th class="gh"></th>
+            <th class="what label" scope="col">What an agent must do</th>
+            <th class="us col" scope="col"><span>WhalePhone</span></th>
+            <th class="them col" scope="col"><span>Apple Siri</span></th>
+            <th class="them col" scope="col"><span>Instinct</span></th>
+            <th class="them col" scope="col"><span>Muse</span></th>
+            <th class="them col" scope="col"><span>Doubao Phone</span></th>
+            <th class="them col" scope="col"><span>Grok bot</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th class="grp" scope="rowgroup" rowspan="1">Your apps</th><th class="req" scope="row"><span class="g">Your apps</span>Controls apps without app-specific integrations</th><td class="us"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="t">Yes</span></span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="t">Yes</span></span></td><td class="them"><span class="no">No</span></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th class="grp" scope="rowgroup" rowspan="2">Your phone</th><th class="req" scope="row"><span class="g">Your phone</span>Runs on your own iPhone</th><td class="us"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="t">Yes</span></span></td><td class="them"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="t">Yes</span></span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td></tr>
+          <tr><th class="req" scope="row"><span class="g">Your phone</span>No cloud environment</th><td class="us"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="t">Yes</span></span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td></tr>
+        </tbody>
+        <tbody>
+          <tr><th class="grp" scope="rowgroup" rowspan="2">Like a person</th><th class="req" scope="row"><span class="g">Like a person</span>Ultra fast: 0.5 s per action</th><td class="us"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="t">Yes</span></span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td></tr>
+          <tr><th class="req" scope="row"><span class="g">Like a person</span>Phone calls via your own SIM/eSIM</th><td class="us"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="t">Yes</span></span></td><td class="them"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="t">Yes</span></span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td><td class="them"><span class="no">No</span></td></tr>
+        </tbody>
+      </table>
       </div>
-      <ol class="partner-list">
-        <li><div><h3>Frontier labs</h3><p>Add a fast, cheap action layer to your assistant.</p></div></li>
-        <li><div><h3>Personal agent companies</h3><p>Build on our API: 40× cheaper per action.</p></div></li>
-        <li><div><h3>Chip makers</h3><p>Tune diffusion inference for your GPUs and CPUs.</p></div></li>
-        <li><div><h3>Robotics companies</h3><p>Put our action model in your robots: cameras in, motion out.</p></div></li>
-        <li><div><h3>Consumer device makers</h3><p>Ship a built-in autopilot on phones, cars and TVs.</p></div></li>
-        <li><div><h3>Cloud providers</h3><p>Host our models and bring agents to every customer.</p></div></li>
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="wrap">
+      <h2 class="title">Every app becomes one app. Voice in, done.</h2>
+      <div class="oneapp">
+        <div>
+          <p class="label">Work · Shop · Social · Everyday</p>
+          <div class="bubbles">
+            <p class="bubble">“Hey Whale, order my usual coffee.”</p>
+            <p class="bubble">“Book the Hilton for tonight.”</p>
+            <p class="bubble">“Call the sushi place and get a table for four.”</p>
+          </div>
+          <div class="points">
+            <p><b>It works your phone like you do.</b> Sees the screen, taps, types, scrolls.</p>
+            <p><b>You stay in control.</b> It says what it’s doing; interrupt or take over anytime.</p>
+            <p><b>It runs in the background</b> while you keep using your phone.</p>
+            <p><b>Payments and logins</b> are always handed back to you.</p>
+          </div>
+          <p class="plain">Built for ordinary people, not engineers. No connectors, no MCP, no API: just say what you want.</p>
+        </div>
+        <figure class="cloud">
+          <p class="lead"><b>You say it once</b> → <b>WhalePhone</b> runs the rest</p>
+          <img src="assets/app-cloud.jpg" width="1100" height="916" loading="lazy" decoding="async" alt="The WhalePhone app icon connected to a grid of forty everyday apps, among them WeChat, TikTok, WhatsApp, Instagram, YouTube, X, Taobao, Netflix, Amazon, Uber, Airbnb, Gmail, Chrome and Slack.">
+          <figcaption>One app that uses all other apps</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cost">
+    <div class="wrap">
+      <h2 class="title">We serve a user for <em>$0.60 a month.</em><br>A cloud personal agent needs $29.</h2>
+      <div class="cost-grid">
+        <div class="chart">
+          <p class="label">Cost per user, per month · 7,500 actions</p>
+          <div class="bar-row">
+            <div><h3>WhalePhone</h3><p>API only. It runs on the phone you already own.</p></div>
+            <div class="amt ours">$0.60</div>
+            <div class="bar" aria-hidden="true"><i class="wp"></i></div>
+          </div>
+          <div class="bar-row">
+            <div><h3>Cloud personal agent</h3><p>Model API cost, plus a dedicated virtual environment.</p></div>
+            <div class="amt">$29.00</div>
+            <div class="bar" aria-hidden="true"><i class="api"></i><i class="env"></i></div>
+            <div class="legend"><span><b>$24.00</b> model API (OpenAI Terra)</span><span><b>$5.00</b> cloud environment</span></div>
+          </div>
+        </div>
+        <div class="saved">
+          <p class="label">At 100M users</p>
+          <p class="big">$34B</p>
+          <p class="sub">saved every year</p>
+          <p>48× less to run: $720M a year against $34.8B.</p>
+        </div>
+      </div>
+      <p class="footnote">Per user: 10 tasks a day × 25 actions × 30 days = 7,500 actions a month. API price per 1,000 actions: $0.08 for WhalePhone, $3.20 for OpenAI Terra (85% cached). Cloud environment: $5 a month, our estimate.</p>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <h2 class="title">We built the whole stack ourselves. That’s why nobody can catch us.</h2>
+      <ol class="steps">
+        <li><span class="n">1</span><h3>Pretraining</h3><p>From random weights to a working model, on our own training framework.</p></li>
+        <li><span class="n">2</span><h3>Post-training</h3><p>Instruction, tool-use and agent tuning on data we build in-house.</p></li>
+        <li><span class="n">3</span><h3>Reinforcement learning</h3><p>Agents learn on real phone tasks and are rewarded for finishing them.</p></li>
+        <li><span class="n">4</span><h3>Deployment and inference</h3><p>Our own decoding engine, serving WhalePhone users in production today.</p></li>
       </ol>
+      <ul class="models">
+        <li><b>W1 · 3.7B</b><span>Open weights</span></li>
+        <li><b>W1-JEV</b><span>In production</span></li>
+        <li><b>W2 · 31B</b><span>Same recipe, 8× larger</span></li>
+      </ul>
     </div>
   </section>
-  </div>
 
-  <section class="deck-section on-dark" id="deck" aria-labelledby="deck-title">
+  <section class="band paper">
     <div class="wrap">
-      <div class="deck-head">
-        <span class="eyebrow">Investor deck</span>
-        <h2 class="section-title" id="deck-title">The deck, in nine slides.</h2>
-        <p>Scroll through. Tap any slide to see it full screen.</p>
-        <div class="cta">
-          <button class="btn btn-ghost btn-small" type="button" data-present><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Present full screen</button>
-          <a class="btn btn-ghost btn-small" href="assets/WhalePhone-Investor-Deck.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg> Download PDF</a>
-        </div>
-      </div>
-
-      <div class="deck" id="deck-viewer">
-        <div class="deck-stage">
-          <div class="deck-track">
-            <button class="deck-slide" type="button" aria-label="Slide 1 of 9, open full screen"><img src="slides/960/slide-01.jpg" srcset="slides/960/slide-01.jpg 960w, slides/slide-01.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" decoding="async" alt="Slide 1. The world’s first autopilot for your iPhone. The only personal agent in the world that uses your apps, on your phone, for yourself only."></button>
-            <button class="deck-slide" type="button" aria-label="Slide 2 of 9, open full screen"><img src="slides/960/slide-02.jpg" srcset="slides/960/slide-02.jpg 960w, slides/slide-02.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 2. Your phone, your apps. Nothing else is this fast, this capable or this cheap: 0.5 s per action, 91% success, 40× cheaper."></button>
-            <button class="deck-slide" type="button" aria-label="Slide 3 of 9, open full screen"><img src="slides/960/slide-03.jpg" srcset="slides/960/slide-03.jpg 960w, slides/slide-03.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 3. Every other personal agent hits a wall. WhalePhone goes through all of them. A comparison table of what an agent must do."></button>
-            <button class="deck-slide" type="button" aria-label="Slide 4 of 9, open full screen"><img src="slides/960/slide-04.jpg" srcset="slides/960/slide-04.jpg 960w, slides/slide-04.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 4. Every app becomes one app. Voice in, done."></button>
-            <button class="deck-slide" type="button" aria-label="Slide 5 of 9, open full screen"><img src="slides/960/slide-05.jpg" srcset="slides/960/slide-05.jpg 960w, slides/slide-05.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 5. We serve a user for $0.60 a month. A cloud personal agent needs $29."></button>
-            <button class="deck-slide" type="button" aria-label="Slide 6 of 9, open full screen"><img src="slides/960/slide-06.jpg" srcset="slides/960/slide-06.jpg 960w, slides/slide-06.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 6. We built the whole stack ourselves: pretraining, post-training, reinforcement learning, deployment and inference."></button>
-            <button class="deck-slide" type="button" aria-label="Slide 7 of 9, open full screen"><img src="slides/960/slide-07.jpg" srcset="slides/960/slide-07.jpg 960w, slides/slide-07.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 7. A self-funded lab that trains from scratch. The team: Edward Wang and Qiang Zhang."></button>
-            <button class="deck-slide" type="button" aria-label="Slide 8 of 9, open full screen"><img src="slides/960/slide-08.jpg" srcset="slides/960/slide-08.jpg 960w, slides/slide-08.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 8. Phone first. Then every screen. Then every robot."></button>
-            <button class="deck-slide" type="button" aria-label="Slide 9 of 9, open full screen"><img src="slides/960/slide-09.jpg" srcset="slides/960/slide-09.jpg 960w, slides/slide-09.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 9. Term sheets in hand. Now we want the right partners. Who we want to meet in the Bay Area."></button>
-          </div>
-          <button class="deck-arrow prev" type="button" data-dir="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="deck-arrow next" type="button" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-        <div class="deck-bar">
-          <div class="deck-pager">
-            <button class="deck-step" type="button" data-dir="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <span class="deck-count" aria-live="polite"><span data-count>1</span> / 9</span>
-            <button class="deck-step" type="button" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
-          </div>
-          <button class="btn btn-ghost btn-small deck-exit" type="button" data-exit><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg> <span class="label">Exit full screen</span></button>
-        </div>
+      <h2 class="title">A self-funded lab that trains from scratch.</h2>
+      <ul class="facts">
+        <li><b>$0</b><span>outside capital accepted so far</span></li>
+        <li><b>18</b><span>months from zero to a live product</span></li>
+        <li><b>33</b><span>models trained, mostly from scratch</span></li>
+      </ul>
+      <div class="people">
+        <article class="person">
+          <div class="person-head"><span class="avatar" aria-hidden="true">EW</span><div><h3>Edward Wang</h3><p class="label">Founder, CEO &amp; CTO</p></div></div>
+          <ul>
+            <li class="lead">A quant who funds his own lab, like DeepSeek’s Liang Wenfeng.</li>
+            <li>Founded quant fund Papaya Capital in 2020</li>
+            <li>Leads model pretraining, hands-on</li>
+            <li>Co-taught a Harvard SEAS course on training LLMs from scratch (ES26/ES294, 2025)</li>
+          </ul>
+        </article>
+        <article class="person">
+          <div class="person-head"><span class="avatar" aria-hidden="true">QZ</span><div><h3>Qiang Zhang</h3><p class="label">Co-founder and Chief Scientist</p></div></div>
+          <ul>
+            <li>Professor at Zhejiang University; PhD, UCL</li>
+            <li>Formerly Meta FAIR, Microsoft Research and Amazon Alexa</li>
+            <li>13,000+ citations, h-index 50</li>
+            <li>60+ papers in Nature-family journals, NeurIPS, ICML and ICLR</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="contact on-dark" id="contact" aria-labelledby="contact-title">
+  <section class="band dark">
     <div class="wrap">
-      <h2 id="contact-title">Let’s talk.</h2>
-      <p class="who">Edward Wang, Founder, CEO &amp; CTO</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="mailto:edward@whaletech.ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg> edward@whaletech.ai</a>
-        <a class="btn btn-ghost" href="https://apps.apple.com/us/app/whalephone/id6832447838" target="_blank" rel="noopener">Get WhalePhone for iOS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
-        <a class="btn btn-ghost" href="https://whaletech.ai" rel="noopener">whaletech.ai</a>
-        <a class="btn btn-ghost" href="assets/WhalePhone-Investor-Deck.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg> Deck (PDF)</a>
+      <h2 class="title">Phone first. Then every screen. <em>Then every robot.</em></h2>
+      <ol class="road">
+        <li class="stop live"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><rect x="9" y="3.5" width="14" height="25" rx="3.5"/><path d="M14.5 23.5h3"/></svg><p class="label">Live today</p><h3>Phone</h3><p>Every app on your phone, by voice.</p></li>
+        <li class="stop"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><path d="M5 18l2.6-6.2A3 3 0 0 1 10.4 10h11.2a3 3 0 0 1 2.8 1.8L27 18"/><rect x="3.5" y="18" width="25" height="6.5" rx="2.5"/><path d="M8 24.500v2M24 24.500v2M8.500 21.200h2M21.500 21.200h2"/></svg><p class="label">Next</p><h3>Car</h3><p>The dashboard screen, with your hands on the wheel.</p></li>
+        <li class="stop"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><path d="M4.500 15L16 5l11.500 10"/><path d="M7.500 13v13.500h17V13"/><rect x="12.500" y="17.500" width="7" height="5.500" rx="1"/></svg><p class="label">Then</p><h3>Home</h3><p>TV, smart appliances, the whole smart home.</p></li>
+        <li class="stop"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><rect x="7" y="11" width="18" height="15" rx="4"/><path d="M16 11V6.500"/><circle cx="16" cy="5" r="1.600"/><path d="M12.500 17.500v2M19.500 17.500v2M3.500 16.500v5M28.500 16.500v5"/></svg><p class="label">Beyond</p><h3>Robots</h3><p>The full spectrum: cameras in, motion out.</p></li>
+      </ol>
+      <p class="loop">One model, one loop: see the screen or the scene, then act. <em>Anything with vision is native to us.</em></p>
+    </div>
+  </section>
+
+  <section class="band close dark" id="contact">
+    <div class="wrap">
+      <div class="close-grid">
+        <div>
+          <h2 class="title">Term sheets in hand. <em>Now we want the right partners.</em></h2>
+          <div class="contact">
+            <p class="who">Edward Wang, Founder, CEO &amp; CTO</p>
+            <a class="mail" href="mailto:edward@whaletech.ai">edward@whaletech.ai</a>
+            <a class="site" href="https://whaletech.ai" rel="noopener">whaletech.ai</a>
+            <a class="getapp" href="https://apps.apple.com/us/app/whalephone/id6832447838" target="_blank" rel="noopener">Download WhalePhone for iOS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+          </div>
+        </div>
+        <div class="meet">
+          <p class="label">Who we want to meet in the Bay Area</p>
+          <ul>
+            <li><h3>Frontier labs</h3><p>Add a fast, cheap action layer to your assistant.</p></li>
+            <li><h3>Personal agent companies</h3><p>Build on our API: 40× cheaper per action.</p></li>
+            <li><h3>Chip makers</h3><p>Tune diffusion inference for your GPUs and CPUs.</p></li>
+            <li><h3>Robotics companies</h3><p>Put our action model in your robots: cameras in, motion out.</p></li>
+            <li><h3>Consumer device makers</h3><p>Ship a built-in autopilot on phones, cars and TVs.</p></li>
+            <li><h3>Cloud providers</h3><p>Host our models and bring agents to every customer.</p></li>
+          </ul>
+        </div>
       </div>
-      <div class="foot">
-        <span>© 2026 Whaletech</span>
-        <a href="#top">Back to top</a>
-      </div>
+      <p class="foot">© 2026 Whaletech</p>
     </div>
   </section>
 </main>
@@ -458,152 +559,46 @@ a.chip:hover .go { background: var(--sky); color: var(--ink); }
 <script>
 (function () {
   'use strict';
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var sideways = window.matchMedia('(orientation: portrait) and (max-width: 760px)');
-
-  /* ---- Demo video: a clean poster with one big play target, native controls after that ---- */
+  /* The demo plays silently on a loop while it is on screen, the way the product would sit on a desk.
+     "Play with sound" or a chapter switches it to a normal player: sound on, controls on, no loop. */
   var video = document.getElementById('demo-video');
   var frame = video.parentNode;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+             !!(navigator.connection && navigator.connection.saveData);
+  var watching = false;
+
   video.controls = false;
-  function startDemo() {
-    frame.classList.add('is-started');
-    video.controls = true;
-    var p = video.play();
-    if (p && p.catch) p.catch(function () {});
+  video.muted = true;
+  video.loop = true;
+
+  function play() { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+  function seek(t) {
+    if (video.readyState >= 1) video.currentTime = t;
+    else video.addEventListener('loadedmetadata', function () { video.currentTime = t; }, { once: true });
   }
-  frame.querySelector('.demo-play').addEventListener('click', startDemo);
-  video.addEventListener('play', function () { frame.classList.add('is-started'); video.controls = true; });
-  var heroPlay = document.querySelector('[data-play-demo]');
-  if (heroPlay) heroPlay.addEventListener('click', startDemo);
+  function watch(from) {
+    watching = true;
+    frame.classList.add('is-watching');
+    video.loop = false; video.muted = false; video.controls = true;
+    seek(from);
+    play();
+  }
 
-  /* ---- Deck. In the page the slides are a plain column and none of this runs.
-          Full screen turns the same elements into a sideways scroll-snap strip. ---- */
-  var deck = document.getElementById('deck-viewer');
-  var track = deck.querySelector('.deck-track');
-  var slides = Array.prototype.slice.call(track.children);
-  var steppers = Array.prototype.slice.call(deck.querySelectorAll('[data-dir]'));
-  var count = deck.querySelector('[data-count]');
-  var index = 0;
-  var target = null;      /* slide a button press is travelling to */
-  var settling = false;
-
-  function isFull() { return deck.classList.contains('is-full'); }
-  function clamp(i) { return Math.max(0, Math.min(slides.length - 1, i)); }
-
-  function render() {
-    count.textContent = String(index + 1);
-    steppers.forEach(function (b) {
-      b.disabled = (b.getAttribute('data-dir') === '-1') ? index === 0 : index === slides.length - 1;
+  frame.querySelector('.demo-sound').addEventListener('click', function () { watch(0); });
+  Array.prototype.forEach.call(document.querySelectorAll('.chapter'), function (b) {
+    b.addEventListener('click', function () {
+      watch(Number(b.getAttribute('data-seek')));
+      var r = frame.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) frame.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
     });
-  }
-
-  /* Two things move the strip: a finger (the scroll position is the truth, so read the index
-     from it) and a button (the destination is the truth, so show it at once and ignore the
-     positions the animation passes through on the way there). */
-  function go(i, instant) {
-    i = clamp(i);
-    target = i; index = i; render();
-    track.scrollTo({ left: slides[i].offsetLeft, behavior: (instant || reduceMotion.matches) ? 'auto' : 'smooth' });
-  }
-  function sync() {
-    var i = clamp(Math.round(track.scrollLeft / track.clientWidth));
-    if (target !== null) { if (i !== target) return; target = null; }
-    if (i !== index) { index = i; render(); }
-  }
-  track.addEventListener('scroll', function () { if (isFull() && !settling) sync(); }, { passive: true });
-  ['touchstart', 'pointerdown', 'wheel'].forEach(function (type) {
-    track.addEventListener(type, function () { target = null; }, { passive: true });
   });
 
-  /* When the strip changes width (rotation, entering full screen), stay on the same slide.
-     While it settles, scroll events are ignored so a half-way position can't change the index. */
-  var settleTimer = 0;
-  function resettle() {
-    if (!isFull()) return;
-    settling = true;
-    track.scrollTo({ left: slides[index].offsetLeft, behavior: 'auto' });
-    clearTimeout(settleTimer);
-    settleTimer = setTimeout(function () { settling = false; sync(); }, 150);
+  if (!calm && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      if (watching) return;
+      if (entries[0].isIntersecting) play(); else video.pause();
+    }, { threshold: 0.35 }).observe(frame);
   }
-  if ('ResizeObserver' in window) new ResizeObserver(resettle).observe(track);
-  else window.addEventListener('resize', resettle);
-
-  steppers.forEach(function (b) {
-    b.addEventListener('click', function () { go(index + Number(b.getAttribute('data-dir'))); });
-  });
-
-  function onKey(e) {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') { go(index + 1); e.preventDefault(); }
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { go(index - 1); e.preventDefault(); }
-    else if (e.key === 'Home') { go(0); e.preventDefault(); }
-    else if (e.key === 'End') { go(slides.length - 1); e.preventDefault(); }
-    else if (e.key === 'Escape') { setFull(false); }
-  }
-
-  /* A fixed overlay everywhere, plus the real Fullscreen API where the browser has it. */
-  function nativeElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
-
-  function applyFull(on) {
-    if (on === isFull()) return;
-    deck.classList.toggle('is-full', on);
-    document.documentElement.classList.toggle('lock', on);
-    if (on) {
-      document.addEventListener('keydown', onKey);
-      target = null; render(); resettle();
-    } else {
-      document.removeEventListener('keydown', onKey);
-      /* Back in the page, land on the slide the viewer ended on. */
-      slides[index].scrollIntoView({ block: 'center', behavior: 'instant' });
-    }
-  }
-
-  function setFull(on, at) {
-    if (on) {
-      if (typeof at === 'number') index = clamp(at);
-      applyFull(true);
-      var request = deck.requestFullscreen || deck.webkitRequestFullscreen;
-      if (request) {
-        try {
-          var p = request.call(deck);
-          if (p && p.then) p.then(function () {
-            if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {});
-          }).catch(function () {});
-        } catch (err) {}
-      }
-    } else {
-      if (nativeElement()) {
-        var exit = document.exitFullscreen || document.webkitExitFullscreen;
-        if (exit) { try { var q = exit.call(document); if (q && q.catch) q.catch(function () {}); } catch (err) {} }
-      }
-      applyFull(false);
-    }
-  }
-  function onNativeChange() { if (!nativeElement() && isFull()) applyFull(false); }
-  document.addEventListener('fullscreenchange', onNativeChange);
-  document.addEventListener('webkitfullscreenchange', onNativeChange);
-
-  deck.querySelector('[data-exit]').addEventListener('click', function () { setFull(false); });
-  document.querySelector('[data-present]').addEventListener('click', function () {
-    /* Start from the first slide still on screen, so "present" picks up where the reader is. */
-    var first = 0;
-    for (var i = 0; i < slides.length; i++) { if (slides[i].getBoundingClientRect().bottom > 120) { first = i; break; } }
-    setFull(true, first);
-  });
-
-  track.addEventListener('click', function (e) {
-    var slide = e.target.closest('.deck-slide');
-    if (!slide) return;
-    if (!isFull()) { setFull(true, slides.indexOf(slide)); return; }
-    if (e.detail === 0) { go(index + 1); return; }        /* keyboard "click" on a focused slide */
-    /* Tap the leading half for back, the trailing half for forward. In the sideways phone
-       layout the slide's left-to-right runs down the screen, so measure along y instead. */
-    var box = track.getBoundingClientRect();
-    var along = sideways.matches ? (e.clientY - box.top) / box.height : (e.clientX - box.left) / box.width;
-    go(index + (along > 0.5 ? 1 : -1));
-  });
-
-  render();
 })();
 </script>
 </body>

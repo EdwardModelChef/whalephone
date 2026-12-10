@@ -593,11 +593,17 @@ button { font: inherit; color: inherit; }
     });
   });
 
-  if (!calm && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      if (watching) return;
-      if (entries[0].isIntersecting) play(); else video.pause();
-    }, { threshold: 0.35 }).observe(frame);
+  if (!calm) {
+    /* Start straight away if the video is already on screen; the observer then pauses it
+       when it scrolls out of view and resumes it when it comes back. */
+    var box = frame.getBoundingClientRect();
+    if (box.top < window.innerHeight && box.bottom > 0) play();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        if (watching) return;
+        if (entries[0].isIntersecting) play(); else video.pause();
+      }, { threshold: 0.15 }).observe(frame);
+    }
   }
 })();
 </script>

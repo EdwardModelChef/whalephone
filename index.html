@@ -328,6 +328,8 @@ button { font: inherit; color: inherit; }
 .meet h3 { font: 700 clamp(1.1875rem, 2.1vw, 1.4375rem)/1.2 var(--display); letter-spacing: -.012em; }
 .meet p { margin-top: 5px; color: var(--on-dark-muted); }
 .foot { margin-top: clamp(56px, 8vw, 104px); padding-bottom: env(safe-area-inset-bottom); font-size: .875rem; color: #7a8da4; }
+.foot a { text-decoration: none; }
+.foot a:hover, .brand:hover { color: #fff; }
 @media (max-width: 860px) { .close-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
@@ -336,7 +338,7 @@ button { font: inherit; color: inherit; }
   <section class="hero" id="top">
     <div class="wrap">
       <header class="top">
-        <a class="brand" href="#top" aria-label="Whaletech"><img src="assets/icons/favicon-192.png" width="40" height="40" alt=""><span>WHALETECH</span></a>
+        <a class="brand" href="https://whaletech.ai" target="_blank" rel="noopener" aria-label="Whaletech, opens whaletech.ai in a new tab"><img src="assets/icons/favicon-192.png" width="40" height="40" alt=""><span>WHALETECH</span></a>
         <a class="top-mail" href="mailto:edward@whaletech.ai">edward@whaletech.ai</a>
       </header>
 
@@ -543,7 +545,7 @@ button { font: inherit; color: inherit; }
           <div class="contact">
             <p class="who">Edward Wang, Founder, CEO &amp; CTO</p>
             <a class="mail" href="mailto:edward@whaletech.ai">edward@whaletech.ai</a>
-            <a class="site" href="https://whaletech.ai" rel="noopener">whaletech.ai</a>
+            <a class="site" href="https://whaletech.ai" target="_blank" rel="noopener">whaletech.ai</a>
             <a class="getapp" href="https://apps.apple.com/us/app/whalephone/id6832447838" target="_blank" rel="noopener">Download WhalePhone for iOS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
           </div>
         </div>
@@ -559,7 +561,7 @@ button { font: inherit; color: inherit; }
           </ul>
         </div>
       </div>
-      <p class="foot">© 2026 Whaletech</p>
+      <p class="foot">© 2026 <a href="https://whaletech.ai" target="_blank" rel="noopener">Whaletech</a></p>
     </div>
   </section>
 </main>

@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WhalePhone: the world’s first autopilot for your iPhone</title>
+<meta name="description" content="The only personal agent in the world that uses your apps, on your phone, for yourself only. Watch the demo and read the deck.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1b2a">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Whaletech">
+<meta property="og:title" content="WhalePhone: the world’s first autopilot for your iPhone">
+<meta property="og:description" content="The only personal agent in the world that uses your apps, on your phone, for yourself only. Watch the demo and read the deck.">
+<meta property="og:url" content="https://edwardmodelchef.github.io/whalephone/">
+<meta property="og:image" content="https://edwardmodelchef.github.io/whalephone/slides/slide-01.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<script>document.documentElement.className = 'js';</script>
+<style>
+@font-face {
+  font-family: 'Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(assets/fonts/space-grotesk-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(assets/fonts/space-grotesk-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ink: #0e1b2a;
+  --ink-deep: #09131f;
+  --sky: #7cc0f5;
+  --blue: #2563d9;
+  --blue-hover: #3272e8;
+  --paper: #f3f7f9;
+  --card: #ffffff;
+  --text: #0e1b2a;
+  --muted: #52647b;
+  --on-dark: #f5f9fd;
+  --on-dark-muted: #a8bbd1;
+  --line-dark: rgba(255, 255, 255, .12);
+  --line-light: #dbe3ec;
+  --display: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --gutter: clamp(20px, 5vw, 48px);
+  --maxw: 1180px;
+  --header-h: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 12px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: var(--ink); color: var(--text);
+  font: 400 1.0625rem/1.55 var(--body);
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+img, video { max-width: 100%; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+html.lock, html.lock body { overflow: hidden; }
+
+.wrap {
+  max-width: var(--maxw); margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 200; background: #fff; color: var(--ink); padding: 10px 14px; border-radius: 8px; }
+.skip:focus { left: 8px; }
+
+.eyebrow { font: 600 .8125rem/1.3 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
+.on-dark .eyebrow { color: var(--sky); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 50px; padding: 0 24px; border-radius: 999px; border: 1px solid transparent;
+  font: 600 1rem/1 var(--display); text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-hover); }
+.btn-ghost { background: transparent; color: var(--on-dark); border-color: rgba(255, 255, 255, .3); }
+.btn-ghost:hover { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .5); }
+.btn-small { min-height: 44px; padding: 0 18px; font-size: .9375rem; }
+
+/* Header */
+.top {
+  position: sticky; top: 0; z-index: 50; color: var(--on-dark);
+  background: rgba(14, 27, 42, .84); border-bottom: 1px solid var(--line-dark);
+  -webkit-backdrop-filter: saturate(140%) blur(14px); backdrop-filter: saturate(140%) blur(14px);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--header-h); }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--sky); font: 600 .875rem/1 var(--display); letter-spacing: .22em; }
+.brand img { width: 38px; height: 38px; display: block; }
+.top nav { display: flex; align-items: center; gap: 6px; }
+.top nav a.link { padding: 10px 14px; border-radius: 999px; text-decoration: none; color: var(--on-dark-muted); font: 500 .9375rem/1 var(--display); }
+.top nav a.link:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.top nav .btn { margin-left: 8px; }
+@media (max-width: 720px) { .top nav a.link { display: none; } .top nav .btn { margin-left: 0; } }
+
+/* Hero */
+.hero {
+  position: relative; overflow: hidden; color: var(--on-dark);
+  background:
+    radial-gradient(880px 640px at 86% 42%, rgba(37, 99, 217, .46), transparent 64%),
+    radial-gradient(640px 460px at -8% 112%, rgba(37, 99, 217, .2), transparent 62%),
+    var(--ink);
+}
+.hero::before, .hero::after {
+  content: ""; position: absolute; pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, .055); border-radius: 260px;
+}
+.hero::before { width: 820px; height: 1100px; right: -230px; top: -150px; }
+.hero::after { width: 560px; height: 840px; right: -100px; top: -20px; }
+.hero .wrap {
+  position: relative; z-index: 1; display: grid; align-items: center;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr); gap: clamp(32px, 5vw, 64px);
+  padding-top: clamp(44px, 7vw, 92px); padding-bottom: clamp(52px, 7vw, 100px);
+}
+.hero h1 { font: 700 clamp(2.75rem, 4.9vw, 3.875rem)/1.03 var(--display); letter-spacing: -.028em; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--sky); }
+.hero .lede { margin-top: 22px; max-width: 31em; font-size: clamp(1.0625rem, 1.55vw, 1.3125rem); line-height: 1.45; color: var(--on-dark-muted); text-wrap: pretty; }
+.chip { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border: 1px solid rgba(124, 192, 245, .38); border-radius: 999px; font-size: .9375rem; line-height: 1.2; color: var(--on-dark); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--sky); flex: none; }
+.chip b { font-weight: 650; }
+.cta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+.demo { width: 100%; max-width: 520px; justify-self: end; }
+.demo-frame {
+  position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 28px; background: #0a1420;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 34px 80px -18px rgba(0, 0, 0, .65);
+}
+.demo-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0a1420; }
+.demo-play { display: none; }
+.js .demo-play {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; cursor: pointer;
+  background: linear-gradient(to top, rgba(8, 16, 28, .5), rgba(8, 16, 28, 0) 46%); color: #fff;
+}
+.js .demo-frame.is-started .demo-play { display: none; }
+.demo-play .disc { width: 84px; height: 84px; border-radius: 50%; background: rgba(255, 255, 255, .96); display: grid; place-items: center; box-shadow: 0 12px 34px rgba(0, 0, 0, .35); transition: transform .15s ease; }
+.demo-play:hover .disc { transform: scale(1.06); }
+.demo-play .disc svg { width: 30px; height: 30px; margin-left: 5px; fill: var(--blue); }
+.demo-play .tag { position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px; background: rgba(9, 19, 31, .78); font: 600 .875rem/1 var(--display); letter-spacing: .01em; }
+.demo figcaption { margin-top: 16px; font-size: .9375rem; line-height: 1.45; color: var(--on-dark-muted); text-wrap: pretty; }
+
+@media (max-height: 500px) and (orientation: landscape) { .hero h1 { font-size: clamp(2rem, 5.4vw, 2.75rem) !important; } }
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(2.25rem, 9.4vw, 4rem); }
+  .demo { justify-self: center; max-width: 560px; }
+  .cta .btn { flex: 1 1 auto; }
+}
+
+/* Proof */
+.proof { background: var(--paper); padding-block: clamp(56px, 8vw, 104px); }
+.proof h2 { max-width: 20em; font: 700 clamp(1.75rem, 4.2vw, 2.875rem)/1.1 var(--display); letter-spacing: -.022em; text-wrap: balance; }
+.proof h2 em { font-style: normal; color: var(--blue); }
+.stats { margin-top: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.stats li { background: var(--card); border: 1px solid var(--line-light); border-radius: 22px; padding: clamp(20px, 2.6vw, 30px); }
+.stats .num { display: block; margin-top: 10px; font: 700 clamp(2.5rem, 5.4vw, 3.75rem)/1 var(--display); letter-spacing: -.03em; color: var(--ink); }
+.stats p { margin-top: 12px; color: var(--muted); font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+@media (max-width: 760px) {
+  .stats { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .stats li { display: grid; grid-template-columns: minmax(104px, auto) minmax(0, 1fr); column-gap: 18px; align-items: center; }
+  .stats .eyebrow { grid-column: 1 / -1; }
+  .stats .num { margin-top: 6px; font-size: 2.5rem; }
+  .stats p { margin-top: 6px; }
+}
+
+/* Deck */
+.deck-section { background: var(--ink-deep); color: var(--on-dark); padding-block: clamp(56px, 8vw, 104px); }
+.deck-head { text-align: center; margin-bottom: clamp(20px, 3vw, 32px); }
+.deck-head h2 { margin-top: 10px; font: 700 clamp(1.75rem, 4.2vw, 2.875rem)/1.1 var(--display); letter-spacing: -.022em; }
+.deck-head p { margin-top: 10px; color: var(--on-dark-muted); font-size: 1rem; }
+/* Keep slide + controls inside one screen: cap the width by what the viewport height allows at 16:9. */
+.deck { margin-inline: auto; max-width: max(560px, calc((100vh - var(--header-h) - 200px) * 16 / 9)); }
+@supports (height: 100svh) { .deck { max-width: max(560px, calc((100svh - var(--header-h) - 200px) * 16 / 9)); } }
+.deck-actions { display: flex; align-items: center; gap: 8px; }
+.btn-icon { width: 46px; min-height: 46px; padding: 0; }
+
+.deck-stage { position: relative; }
+.deck-track {
+  position: relative; display: flex; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  border-radius: 18px; background: #050b14;
+  box-shadow: 0 0 0 1px var(--line-dark), 0 34px 80px -24px rgba(0, 0, 0, .7);
+}
+.deck-track::-webkit-scrollbar { display: none; }
+.deck-slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; aspect-ratio: 16 / 9; }
+.deck-slide img { display: block; width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+.deck-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; padding: 0;
+  display: grid; place-items: center; border-radius: 50%; cursor: pointer; color: #fff;
+  border: 1px solid rgba(255, 255, 255, .22); background: rgba(9, 19, 31, .74);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: opacity .15s ease, background-color .15s ease;
+}
+.deck-arrow:hover { background: rgba(37, 99, 217, .92); }
+.deck-arrow svg { width: 22px; height: 22px; }
+.deck-arrow.prev { left: 14px; }
+.deck-arrow.next { right: 14px; }
+.deck-arrow:disabled { opacity: 0; pointer-events: none; }
+
+.deck-bar { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.deck-pager { display: flex; align-items: center; gap: 6px; }
+.deck-step {
+  width: 46px; height: 46px; padding: 0; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  color: var(--on-dark); background: rgba(255, 255, 255, .07); border: 1px solid var(--line-dark);
+}
+.deck-step:hover { background: rgba(255, 255, 255, .14); }
+.deck-step:disabled { opacity: .35; cursor: default; }
+.deck-step svg { width: 20px; height: 20px; }
+.deck-count { min-width: 4.2em; text-align: center; font: 600 1rem/1 var(--display); font-variant-numeric: tabular-nums; color: var(--on-dark); }
+
+.deck-thumbs {
+  position: relative; margin-top: 14px; padding: 3px; display: grid; grid-auto-flow: column;
+  grid-auto-columns: minmax(92px, 1fr); gap: 10px; overflow-x: auto; scrollbar-width: none;
+}
+.deck-thumbs::-webkit-scrollbar { display: none; }
+.deck-thumbs button {
+  padding: 0; border: 0; background: #050b14; border-radius: 9px; overflow: hidden; cursor: pointer;
+  aspect-ratio: 16 / 9; opacity: .5; box-shadow: 0 0 0 1px var(--line-dark); transition: opacity .15s ease;
+}
+.deck-thumbs button:hover { opacity: .85; }
+.deck-thumbs button[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--sky); }
+.deck-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+@media (hover: none), (max-width: 760px) { .deck-arrow { display: none; } }
+@media (max-width: 760px) { .deck-track { border-radius: 12px; } }
+@media (max-width: 560px) {
+  .deck-step { width: 44px; height: 44px; }
+  .deck-count { min-width: 3.6em; }
+  .deck-actions .btn { width: 46px; padding: 0; }
+  .deck-actions .btn .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* Deck, full-screen mode */
+.deck.is-full {
+  position: fixed; inset: 0; z-index: 100; max-width: none; display: flex; flex-direction: column; background: #03070d;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+}
+.deck.is-full .deck-stage { flex: 1 1 auto; min-height: 0; display: flex; }
+.deck.is-full .deck-track { flex: 1 1 auto; border-radius: 0; background: transparent; box-shadow: none; }
+.deck.is-full .deck-slide { aspect-ratio: auto; height: 100%; }
+.deck.is-full .deck-slide img { cursor: default; }
+.deck.is-full .deck-thumbs { display: none; }
+.deck.is-full .deck-bar { margin-top: 8px; }
+/* Phones: a 16:9 slide on a tall screen leaves spare room at the sides, so the controls
+   move into a side column and the slide gets the full height. */
+@media (orientation: landscape) and (max-height: 500px), (orientation: portrait) and (max-width: 760px) {
+  .deck.is-full { flex-direction: row; }
+  .deck.is-full .deck-bar { flex: none; flex-direction: column; margin: 0 0 0 8px; }
+  .deck.is-full .deck-pager, .deck.is-full .deck-actions { flex-direction: column; }
+  .deck.is-full .deck-step { width: 44px; height: 44px; }
+  .deck.is-full .deck-count { min-width: 0; font-size: .875rem; white-space: nowrap; }
+  .deck.is-full .deck-actions .btn { width: 44px; min-height: 44px; padding: 0; }
+  .deck.is-full .deck-actions .btn .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* Phone held upright: turn the whole viewer a quarter turn, the way a full-screen video does,
+   so it also works when the phone's rotation lock is on. The box is laid out landscape
+   (width = screen height), pinned at the top-right corner and swung down into view. */
+@media (orientation: portrait) and (max-width: 760px) {
+  .deck.is-full {
+    inset: auto; top: 0; left: 100vw; width: 100vh; height: 100vw;
+    transform-origin: 0 0; transform: rotate(90deg);
+    padding: 8px max(8px, env(safe-area-inset-bottom)) 8px max(8px, env(safe-area-inset-top));
+  }
+  @supports (height: 100dvh) { .deck.is-full { width: 100dvh; } }
+}
+
+/* Partners */
+.partners { background: var(--paper); padding-block: clamp(56px, 8vw, 104px); }
+.partners h2 { margin-top: 10px; max-width: 18em; font: 700 clamp(1.75rem, 4.2vw, 2.875rem)/1.1 var(--display); letter-spacing: -.022em; text-wrap: balance; }
+.partner-grid { margin-top: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.partner-grid li { background: var(--card); border: 1px solid var(--line-light); border-radius: 20px; padding: 24px; }
+.partner-grid h3 { font: 650 1.25rem/1.2 var(--display); letter-spacing: -.01em; }
+.partner-grid p { margin-top: 8px; color: var(--muted); font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+@media (max-width: 900px) { .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .partner-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } .partner-grid li { padding: 20px; } }
+
+/* Contact */
+.contact {
+  color: var(--on-dark); padding-top: clamp(64px, 9vw, 120px); padding-bottom: 28px;
+  background: radial-gradient(760px 520px at 50% 118%, rgba(37, 99, 217, .42), transparent 66%), var(--ink);
+}
+.contact h2 { font: 700 clamp(2.125rem, 6vw, 4rem)/1.05 var(--display); letter-spacing: -.028em; text-wrap: balance; }
+.contact h2 em { font-style: normal; color: var(--sky); }
+.contact h2 em.line { display: block; }
+.contact .who { margin-top: 26px; font-size: clamp(1.0625rem, 1.6vw, 1.3125rem); color: var(--on-dark); }
+.contact .cta { margin-top: 22px; }
+.foot { margin-top: clamp(48px, 7vw, 84px); padding-top: 22px; border-top: 1px solid var(--line-dark); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font-size: .875rem; color: var(--on-dark-muted); padding-bottom: env(safe-area-inset-bottom); }
+.foot a { color: var(--on-dark-muted); }
+@media (max-width: 560px) { .contact .cta .btn { width: 100%; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Whaletech, back to top">
+      <img src="assets/icons/favicon-192.png" width="38" height="38" alt="">
+      <span>WHALETECH</span>
+    </a>
+    <nav aria-label="Sections">
+      <a class="link" href="#demo">Demo</a>
+      <a class="link" href="#deck">Deck</a>
+      <a class="link" href="#partners">Partners</a>
+      <a class="btn btn-primary btn-small" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero on-dark" id="top">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>The world’s first <em>autopilot for your iPhone.</em></h1>
+        <p class="lede">The only personal agent in the world that uses your apps, on your phone, for yourself only.</p>
+        <p class="chip"><span><b>WhalePhone</b> · Live on iOS and Android</span></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#demo" data-play-demo>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
+            Watch the demo
+          </a>
+          <a class="btn btn-ghost" href="#deck">View the deck</a>
+        </div>
+      </div>
+
+      <figure class="demo" id="demo">
+        <div class="demo-frame">
+          <video id="demo-video" controls playsinline preload="metadata" poster="assets/demo-poster.jpg" width="720" height="720" aria-label="WhalePhone demo video">
+            <source src="assets/whalephone-demo.mp4" type="video/mp4">
+            <a href="assets/whalephone-demo.mp4">Download the demo video (MP4)</a>
+          </video>
+          <button class="demo-play" type="button" aria-label="Play the demo video, 1 minute 44 seconds">
+            <span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span>
+            <span class="tag">Demo · 1:44</span>
+          </button>
+        </div>
+        <figcaption>One sentence, spoken. Airbnb, Uber and WhatsApp, done in under two minutes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <h2 id="proof-title">Your phone, your apps. <em>Nothing else is this fast, this capable or this cheap.</em></h2>
+      <ul class="stats">
+        <li>
+          <span class="eyebrow">Fast</span>
+          <span class="num">0.5 s</span>
+          <p>per action (p90), 8× faster than OpenAI Terra</p>
+        </li>
+        <li>
+          <span class="eyebrow">Capable</span>
+          <span class="num">91%</span>
+          <p>success on real phones, in every app, by voice alone</p>
+        </li>
+        <li>
+          <span class="eyebrow">Cheap</span>
+          <span class="num">40×</span>
+          <p>cheaper than OpenAI Terra</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="deck-section on-dark" id="deck" aria-labelledby="deck-title">
+    <div class="wrap">
+      <div class="deck-head">
+        <span class="eyebrow">Investor deck</span>
+        <h2 id="deck-title">The deck, in nine slides.</h2>
+        <p>Swipe or use the arrow keys. Tap a slide for full screen.</p>
+      </div>
+
+      <div class="deck" id="deck-viewer">
+        <div class="deck-stage">
+          <div class="deck-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="WhalePhone investor deck, 9 slides">
+            <figure class="deck-slide" role="group" aria-roledescription="slide" aria-label="1 of 9"><img src="slides/960/slide-01.jpg" srcset="slides/960/slide-01.jpg 960w, slides/slide-01.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" decoding="async" alt="Slide 1. The world’s first autopilot for your iPhone. The only personal agent in the world that uses your apps, on your phone, for yourself only."></figure>
+            <figure class="deck-slide" role="group" aria-roledescription="slide" aria-label="2 of 9"><img src="slides/960/slide-02.jpg" srcset="slides/960/slide-02.jpg 960w, slides/slide-02.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 2. Your phone, your apps. Nothing else is this fast, this capable or this cheap: 0.5 s per action, 91% success, 40× cheaper."></figure>
+            <figure class="deck-slide" role="group" aria-roledescription="slide" aria-label="3 of 9"><img src="slides/960/slide-03.jpg" srcset="slides/960/slide-03.jpg 960w, slides/slide-03.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 3. Every other personal agent hits a wall. WhalePhone goes through all of them. A comparison table of what an agent must do."></figure>
+            <figure class="deck-slide" role="group" aria-roledescription="slide" aria-label="4 of 9"><img src="slides/960/slide-04.jpg" srcset="slides/960/slide-04.jpg 960w, slides/slide-04.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 4. Every app becomes one app. Voice in, done."></figure>
+            <figure class="deck-slide" role="group" aria-roledescription="slide" aria-label="5 of 9"><img src="slides/960/slide-05.jpg" srcset="slides/960/slide-05.jpg 960w, slides/slide-05.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 5. We serve a user for $0.60 a month. A cloud personal agent needs $29."></figure>
+            <figure class="deck-slide" role="group" aria-roledescription="slide" aria-label="6 of 9"><img src="slides/960/slide-06.jpg" srcset="slides/960/slide-06.jpg 960w, slides/slide-06.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 6. We built the whole stack ourselves: pretraining, post-training, reinforcement learning, deployment and inference."></figure>
+            <figure class="deck-slide" role="group" aria-roledescription="slide" aria-label="7 of 9"><img src="slides/960/slide-07.jpg" srcset="slides/960/slide-07.jpg 960w, slides/slide-07.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 7. A self-funded lab that trains from scratch. The team: Edward Wang and Qiang Zhang."></figure>
+            <figure class="deck-slide" role="group" aria-roledescription="slide" aria-label="8 of 9"><img src="slides/960/slide-08.jpg" srcset="slides/960/slide-08.jpg 960w, slides/slide-08.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 8. Phone first. Then every screen. Then every robot."></figure>
+            <figure class="deck-slide" role="group" aria-roledescription="slide" aria-label="9 of 9"><img src="slides/960/slide-09.jpg" srcset="slides/960/slide-09.jpg 960w, slides/slide-09.jpg 1920w" sizes="(min-width: 1276px) 1084px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Slide 9. Term sheets in hand. Now we want the right partners. Who we want to meet in the Bay Area."></figure>
+          </div>
+          <button class="deck-arrow prev" type="button" data-dir="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="deck-arrow next" type="button" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+
+        <div class="deck-bar">
+          <div class="deck-pager">
+            <button class="deck-step" type="button" data-dir="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <span class="deck-count" aria-live="polite"><span data-count>1</span> / 9</span>
+            <button class="deck-step" type="button" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="deck-actions">
+            <a class="btn btn-ghost btn-small" href="assets/WhalePhone-Investor-Deck.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+              <span class="label">Download PDF</span>
+            </a>
+            <button class="btn btn-ghost btn-small" type="button" data-full aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+              <span class="label" data-full-label>Full screen</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="deck-thumbs" aria-label="Jump to a slide">
+          <button type="button" aria-label="Go to slide 1" aria-current="true"><img src="slides/320/slide-01.jpg" width="320" height="180" loading="lazy" decoding="async" alt=""></button>
+          <button type="button" aria-label="Go to slide 2"><img src="slides/320/slide-02.jpg" width="320" height="180" loading="lazy" decoding="async" alt=""></button>
+          <button type="button" aria-label="Go to slide 3"><img src="slides/320/slide-03.jpg" width="320" height="180" loading="lazy" decoding="async" alt=""></button>
+          <button type="button" aria-label="Go to slide 4"><img src="slides/320/slide-04.jpg" width="320" height="180" loading="lazy" decoding="async" alt=""></button>
+          <button type="button" aria-label="Go to slide 5"><img src="slides/320/slide-05.jpg" width="320" height="180" loading="lazy" decoding="async" alt=""></button>
+          <button type="button" aria-label="Go to slide 6"><img src="slides/320/slide-06.jpg" width="320" height="180" loading="lazy" decoding="async" alt=""></button>
+          <button type="button" aria-label="Go to slide 7"><img src="slides/320/slide-07.jpg" width="320" height="180" loading="lazy" decoding="async" alt=""></button>
+          <button type="button" aria-label="Go to slide 8"><img src="slides/320/slide-08.jpg" width="320" height="180" loading="lazy" decoding="async" alt=""></button>
+          <button type="button" aria-label="Go to slide 9"><img src="slides/320/slide-09.jpg" width="320" height="180" loading="lazy" decoding="async" alt=""></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners" id="partners" aria-labelledby="partners-title">
+    <div class="wrap">
+      <span class="eyebrow">Partners</span>
+      <h2 id="partners-title">Who we want to meet in the Bay Area.</h2>
+      <ul class="partner-grid">
+        <li><h3>Frontier labs</h3><p>Add a fast, cheap action layer to your assistant.</p></li>
+        <li><h3>Personal agent companies</h3><p>Build on our API: 40× cheaper per action.</p></li>
+        <li><h3>Chip makers</h3><p>Tune diffusion inference for your GPUs and CPUs.</p></li>
+        <li><h3>Robotics companies</h3><p>Put our action model in your robots: cameras in, motion out.</p></li>
+        <li><h3>Consumer device makers</h3><p>Ship a built-in autopilot on phones, cars and TVs.</p></li>
+        <li><h3>Cloud providers</h3><p>Host our models and bring agents to every customer.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact on-dark" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Term sheets in hand. <em class="line">Now we want the right partners.</em></h2>
+      <p class="who">Edward Wang, Founder, CEO &amp; CTO</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:edward@whaletech.ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+          edward@whaletech.ai
+        </a>
+        <a class="btn btn-ghost" href="https://whaletech.ai" rel="noopener">whaletech.ai</a>
+        <a class="btn btn-ghost" href="assets/WhalePhone-Investor-Deck.pdf" download>Download the deck (PDF)</a>
+      </div>
+      <div class="foot">
+        <span>© 2026 Whaletech</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var sideways = window.matchMedia('(orientation: portrait) and (max-width: 760px)');
+
+  /* ---- Demo video: a clean poster with one big play target, native controls after that ---- */
+  var video = document.getElementById('demo-video');
+  var frame = video.parentNode;
+  var playButton = frame.querySelector('.demo-play');
+  video.controls = false;
+  function startDemo() {
+    frame.classList.add('is-started');
+    video.controls = true;
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  playButton.addEventListener('click', startDemo);
+  video.addEventListener('play', function () { frame.classList.add('is-started'); video.controls = true; });
+  var heroPlay = document.querySelector('[data-play-demo]');
+  if (heroPlay) heroPlay.addEventListener('click', startDemo);
+
+  /* ---- Deck: a native scroll-snap strip, with buttons, keys and thumbnails layered on top ---- */
+  var deck = document.getElementById('deck-viewer');
+  var track = deck.querySelector('.deck-track');
+  var slides = Array.prototype.slice.call(track.children);
+  var thumbStrip = deck.querySelector('.deck-thumbs');
+  var thumbs = Array.prototype.slice.call(thumbStrip.children);
+  var steppers = Array.prototype.slice.call(deck.querySelectorAll('[data-dir]'));
+  var count = deck.querySelector('[data-count]');
+  var fullButton = deck.querySelector('[data-full]');
+  var fullLabel = deck.querySelector('[data-full-label]');
+  var index = 0;
+  var settling = false;
+
+  function clamp(i) { return Math.max(0, Math.min(slides.length - 1, i)); }
+
+  function render() {
+    count.textContent = String(index + 1);
+    thumbs.forEach(function (t, i) {
+      if (i === index) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+    });
+    steppers.forEach(function (b) {
+      b.disabled = (b.getAttribute('data-dir') === '-1') ? index === 0 : index === slides.length - 1;
+    });
+    var t = thumbs[index];
+    var left = t.offsetLeft - (thumbStrip.clientWidth - t.offsetWidth) / 2;
+    thumbStrip.scrollTo({ left: left, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  }
+
+  /* Two things move the strip: a finger (the scroll position is the truth, so read the index
+     from it) and a button (the destination is the truth, so show it at once and ignore the
+     positions the animation passes through on the way there). */
+  var target = null;
+  function go(i, instant) {
+    i = clamp(i);
+    target = i; index = i; render();
+    track.scrollTo({ left: slides[i].offsetLeft, behavior: (instant || reduceMotion.matches) ? 'auto' : 'smooth' });
+  }
+
+  function sync() {
+    var i = clamp(Math.round(track.scrollLeft / track.clientWidth));
+    if (target !== null) { if (i !== target) return; target = null; }
+    if (i !== index) { index = i; render(); }
+  }
+  track.addEventListener('scroll', function () { if (!settling) sync(); }, { passive: true });
+  ['touchstart', 'pointerdown', 'wheel'].forEach(function (type) {
+    track.addEventListener(type, function () { target = null; }, { passive: true });
+  });
+
+  /* When the strip changes width (rotation, full screen), stay on the same slide.
+     While it settles, scroll events are ignored so a half-way position can't change the index. */
+  var settleTimer = 0;
+  function resettle() {
+    settling = true;
+    track.scrollTo({ left: slides[index].offsetLeft, behavior: 'auto' });
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(function () { settling = false; sync(); }, 150);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(resettle).observe(track);
+  else window.addEventListener('resize', resettle);
+
+  steppers.forEach(function (b) {
+    b.addEventListener('click', function () { go(index + Number(b.getAttribute('data-dir'))); });
+  });
+  thumbs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
+
+  function onKey(e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { go(index + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { go(index - 1); e.preventDefault(); }
+    else if (e.key === 'Home') { go(0); e.preventDefault(); }
+    else if (e.key === 'End') { go(slides.length - 1); e.preventDefault(); }
+    else if (e.key === 'Escape' && isFull()) { setFull(false); }
+  }
+  track.addEventListener('keydown', onKey);
+
+  /* ---- Full screen: a fixed overlay everywhere, plus the real Fullscreen API where the browser has it ---- */
+  function isFull() { return deck.classList.contains('is-full'); }
+  function nativeElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+
+  function applyFull(on) {
+    deck.classList.toggle('is-full', on);
+    document.documentElement.classList.toggle('lock', on);
+    fullButton.setAttribute('aria-pressed', on ? 'true' : 'false');
+    fullLabel.textContent = on ? 'Exit full screen' : 'Full screen';
+    if (on) { document.addEventListener('keydown', onDocKey); track.focus({ preventScroll: true }); }
+    else { document.removeEventListener('keydown', onDocKey); }
+    resettle();
+  }
+  function onDocKey(e) { if (e.target !== track) onKey(e); }
+
+  function setFull(on) {
+    if (on) {
+      applyFull(true);
+      var request = deck.requestFullscreen || deck.webkitRequestFullscreen;
+      if (request) {
+        try {
+          var p = request.call(deck);
+          if (p && p.then) p.then(function () {
+            if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {});
+          }).catch(function () {});
+        } catch (err) {}
+      }
+    } else {
+      if (nativeElement()) {
+        var exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) { try { var q = exit.call(document); if (q && q.catch) q.catch(function () {}); } catch (err) {} }
+      }
+      applyFull(false);
+    }
+  }
+  function onNativeChange() { if (!nativeElement() && isFull()) applyFull(false); }
+  document.addEventListener('fullscreenchange', onNativeChange);
+  document.addEventListener('webkitfullscreenchange', onNativeChange);
+
+  fullButton.addEventListener('click', function () { setFull(!isFull()); });
+  track.addEventListener('click', function (e) {
+    if (!e.target.closest('.deck-slide')) return;
+    if (!isFull()) { setFull(true); return; }
+    /* Tap the leading half for back, the trailing half for forward. In the sideways phone
+       layout the slide's left-to-right runs down the screen, so measure along y instead. */
+    var box = track.getBoundingClientRect();
+    var along = sideways.matches ? (e.clientY - box.top) / box.height : (e.clientX - box.left) / box.width;
+    go(index + (along > 0.5 ? 1 : -1));
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

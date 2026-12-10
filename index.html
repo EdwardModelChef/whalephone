@@ -123,7 +123,14 @@ button { font: inherit; color: inherit; }
 }
 .demo-sound svg { width: 20px; height: 20px; }
 .demo-sound:hover { background: var(--blue); }
-.js .demo-frame:not(.is-watching) .demo-sound { display: inline-flex; }
+.js .demo-frame:not(.is-watching):not(.is-still) .demo-sound { display: inline-flex; }
+/* When the loop can't or shouldn't run by itself (Reduce Motion, data saver, a browser that
+   refuses autoplay), the poster gets one big play target instead. */
+.demo-play { position: absolute; inset: 0; display: none; place-items: center; padding: 0; border: 0; background: linear-gradient(to top, rgba(8, 16, 28, .4), rgba(8, 16, 28, 0) 45%); cursor: pointer; }
+.js .demo-frame.is-still:not(.is-watching) .demo-play { display: grid; }
+.demo-play .disc { width: clamp(76px, 12vw, 108px); aspect-ratio: 1 / 1; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .96); color: var(--blue); box-shadow: 0 12px 34px rgba(0, 0, 0, .35); transition: transform .15s ease; }
+.demo-play:hover .disc { transform: scale(1.06); }
+.demo-play .disc svg { width: 36%; height: 36%; margin-left: 6%; }
 
 .said-label { display: inline-flex; align-items: center; gap: 8px; }
 .said-label svg { width: 18px; height: 18px; }
@@ -350,6 +357,7 @@ button { font: inherit; color: inherit; }
             <source src="assets/whalephone-demo.mp4" type="video/mp4">
           </video>
           <button class="demo-sound" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg> Play with sound</button>
+          <button class="demo-play" type="button" aria-label="Play the demo video, 1 minute 44 seconds"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span></button>
         </div>
         <div class="demo-side">
           <p class="label said-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg> One sentence, spoken.</p>
@@ -572,6 +580,9 @@ button { font: inherit; color: inherit; }
   video.loop = true;
 
   function play() { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+  function still() { if (!watching) frame.classList.add('is-still'); }
+  function ambient() { var p = video.play(); if (p && p.catch) p.catch(still); }
+  video.addEventListener('playing', function () { frame.classList.remove('is-still'); });
   function seek(t) {
     if (video.readyState >= 1) video.currentTime = t;
     else video.addEventListener('loadedmetadata', function () { video.currentTime = t; }, { once: true });
@@ -585,6 +596,7 @@ button { font: inherit; color: inherit; }
   }
 
   frame.querySelector('.demo-sound').addEventListener('click', function () { watch(0); });
+  frame.querySelector('.demo-play').addEventListener('click', function () { watch(0); });
   Array.prototype.forEach.call(document.querySelectorAll('.chapter'), function (b) {
     b.addEventListener('click', function () {
       watch(Number(b.getAttribute('data-seek')));
@@ -593,15 +605,16 @@ button { font: inherit; color: inherit; }
     });
   });
 
-  if (!calm) {
+  if (calm) still();
+  else {
     /* Start straight away if the video is already on screen; the observer then pauses it
        when it scrolls out of view and resumes it when it comes back. */
     var box = frame.getBoundingClientRect();
-    if (box.top < window.innerHeight && box.bottom > 0) play();
+    if (box.top < window.innerHeight && box.bottom > 0) ambient();
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         if (watching) return;
-        if (entries[0].isIntersecting) play(); else video.pause();
+        if (entries[0].isIntersecting) ambient(); else video.pause();
       }, { threshold: 0.15 }).observe(frame);
     }
   }
